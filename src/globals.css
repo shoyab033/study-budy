@@ -1,0 +1,668 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* DIRECT STYLING FOR TROUBLESHOOTING */
+body {
+  background-color: #0F1C2E !important;
+  color: #FFFFFF !important;
+}
+
+@layer base {
+  :root {
+    /* Custom color scheme */
+    --primary-100: #1F3A5F;
+    --primary-200: #4d648d;
+    --primary-300: #acc2ef;
+    --accent-100: #3D5A80;
+    --accent-200: #cee8ff;
+    --text-100: #FFFFFF;
+    --text-200: #e0e0e0;
+    --bg-100: #0F1C2E;
+    --bg-200: #1f2b3e;
+    --bg-300: #374357;
+    
+    /* Theme colors mapped to custom colors */
+    --background: 222 47% 12%; /* --bg-100: #0F1C2E */
+    --foreground: 0 0% 100%; /* --text-100: #FFFFFF */
+    --card: 218 33% 18%; /* --bg-200: #1f2b3e */
+    --card-foreground: 0 0% 100%; /* --text-100: #FFFFFF */
+    --popover: 218 33% 18%; /* --bg-200: #1f2b3e */
+    --popover-foreground: 0 0% 100%; /* --text-100: #FFFFFF */
+    --primary: 218 33% 31%; /* --primary-200: #4d648d */
+    --primary-foreground: 220 13% 91%; /* --text-200: #e0e0e0 */
+    --secondary: 217 33% 17%; /* --bg-200: #1f2b3e */ 
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 47% 21%; /* --bg-300: #374357 */
+    --muted-foreground: 215 16% 90%;
+    --accent: 215 33% 37%; /* --accent-100: #3D5A80 */
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 27.9% 16.9%; 
+    --input: 215 27.9% 16.9%;
+    --ring: 224 76% 48%;
+    --radius: 0.5rem;
+  }
+
+  /* Dark theme body */
+  body {
+    @apply bg-background text-foreground;
+    background: 
+      /* Dark blue grid */
+      linear-gradient(
+        to right,
+        rgba(77, 100, 141, 0.1) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(77, 100, 141, 0.1) 1px,
+        transparent 1px
+      ),
+      /* Subtle accent orbs */
+      radial-gradient(
+        circle at 20% 20%,
+        rgba(61, 90, 128, 0.15) 0%,
+        transparent 35%
+      ),
+      radial-gradient(
+        circle at 80% 80%,
+        rgba(61, 90, 128, 0.15) 0%,
+        transparent 35%
+      ),
+      /* Soft energy waves */
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(172, 194, 239, 0.05) 0%,
+        transparent 50%
+      ),
+      /* Dark base background with gradient */
+      linear-gradient(
+        135deg,
+        #0F1C2E 0%,
+        #1f2b3e 50%,
+        #0F1C2E 100%
+      );
+    background-size: 
+      50px 50px,
+      50px 50px,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%;
+    background-attachment: fixed;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  /* Animated accent energy overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(
+        45deg,
+        rgba(61, 90, 128, 0.03) 0%,
+        rgba(61, 90, 128, 0.03) 10px,
+        transparent 10px,
+        transparent 20px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(61, 90, 128, 0.03) 0%,
+        rgba(61, 90, 128, 0.03) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+    animation: energyFlow 15s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  /* Floating particles */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(172, 194, 239, 0.4) 0%,
+        transparent 0.5%
+      );
+    background-size: 10px 10px;
+    animation: floatingParticles 20s linear infinite;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  /* Animations */
+  @keyframes energyFlow {
+    0% {
+      transform: translate(0, 0);
+    }
+    100% {
+      transform: translate(50px, 50px);
+    }
+  }
+
+  @keyframes floatingParticles {
+    0% {
+      transform: translateY(0) rotate(0deg);
+    }
+    100% {
+      transform: translateY(-100vh) rotate(360deg);
+    }
+  }
+
+  /* Card style */
+  .card {
+    background-image: linear-gradient(
+      135deg,
+      #1f2b3e,
+      #374357,
+      #1f2b3e
+    );
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(77, 100, 141, 0.2);
+    box-shadow: 0 4px 12px rgba(15, 28, 46, 0.5);
+  }
+
+  .dark {
+    --background: 222 47% 12%;
+    --foreground: 0 0% 100%;
+    --card: 218 33% 18%;
+    --card-foreground: 0 0% 100%;
+    --popover: 218 33% 18%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 218 33% 31%;
+    --primary-foreground: 220 13% 91%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 47% 21%;
+    --muted-foreground: 215 16% 90%;
+    --accent: 215 33% 37%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 224 76% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Shimmer effect */
+.shimmer-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(77, 100, 141, 0.1),
+    rgba(77, 100, 141, 0.2),
+    rgba(77, 100, 141, 0.1)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* UI Effects */
+@layer components {
+  .blue-bg {
+    background: linear-gradient(
+      135deg,
+      rgba(31, 58, 95, 0.7),
+      rgba(55, 67, 87, 0.8),
+      rgba(31, 58, 95, 0.7)
+    );
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blue-bg::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+      circle,
+      rgba(172, 194, 239, 0.1) 0%,
+      transparent 50%
+    );
+    animation: rotate 20s linear infinite;
+  }
+
+  .blue-card {
+    background: linear-gradient(
+      135deg,
+      #1f2b3e,
+      #374357,
+      #1f2b3e
+    );
+    border: 1px solid rgba(77, 100, 141, 0.4);
+    box-shadow: 
+      0 0 20px rgba(15, 28, 46, 0.5),
+      inset 0 0 20px rgba(172, 194, 239, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .blue-card:hover {
+    border-color: rgba(77, 100, 141, 0.5);
+    box-shadow: 
+      0 0 30px rgba(15, 28, 46, 0.6),
+      inset 0 0 30px rgba(172, 194, 239, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .blue-text {
+    background: linear-gradient(
+      90deg, 
+      #acc2ef,
+      #cee8ff,
+      #acc2ef
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .blue-border {
+    position: relative;
+  }
+
+  .blue-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(
+      90deg,
+      #4d648d,
+      #acc2ef,
+      #4d648d
+    );
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    border-radius: inherit;
+    animation: borderShimmer 3s linear infinite;
+  }
+
+  .blue-button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: linear-gradient(
+      135deg,
+      rgba(77, 100, 141, 0.3),
+      rgba(61, 90, 128, 0.4)
+    );
+    border: 1px solid rgba(77, 100, 141, 0.4);
+    box-shadow: 0 0 15px rgba(15, 28, 46, 0.3);
+    color: var(--text-100);
+  }
+
+  .blue-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(
+      circle,
+      rgba(172, 194, 239, 0.4) 0%,
+      transparent 70%
+    );
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.5s ease-out;
+    pointer-events: none;
+  }
+
+  .blue-button:active::before {
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.2s ease-out;
+  }
+
+  .blue-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(172, 194, 239, 0.2),
+      transparent
+    );
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .blue-button:hover::after {
+    transform: translateX(100%);
+  }
+
+  .blue-button:active {
+    transform: scale(0.98);
+    box-shadow: 
+      0 0 30px rgba(15, 28, 46, 0.5),
+      inset 0 0 20px rgba(172, 194, 239, 0.3);
+  }
+
+  .sparkle-background {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sparkle-background::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(172, 194, 239, 0.1) 0%, transparent 30%),
+      radial-gradient(circle at 80% 80%, rgba(172, 194, 239, 0.1) 0%, transparent 30%),
+      radial-gradient(circle at 50% 50%, rgba(172, 194, 239, 0.05) 0%, transparent 50%);
+    animation: shiftBackground 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .sparkle-background::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(172, 194, 239, 0.1) 0%,
+        transparent 20%
+      );
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .sparkle-background:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Animations */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes borderShimmer {
+  0% { background-position: 0% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Apply dark blue background to body */
+body {
+  @apply min-h-screen text-foreground sparkle-background;
+  background: 
+    /* Pattern */
+    repeating-conic-gradient(
+      from 0deg,
+      #0F1C2E 0deg 30deg,
+      #1f2b3e 30deg 60deg
+    ),
+    /* Light grid */
+    linear-gradient(
+      45deg,
+      rgba(77, 100, 141, 0.1) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(77, 100, 141, 0.1) 75%
+    ),
+    linear-gradient(
+      -45deg,
+      rgba(77, 100, 141, 0.1) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(77, 100, 141, 0.1) 75%
+    ),
+    /* Energy glow */
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(77, 100, 141, 0.2) 0%,
+      transparent 50%
+    ),
+    /* Dark base */
+    linear-gradient(
+      135deg,
+      #0F1C2E 0%,
+      #1f2b3e 50%,
+      #0F1C2E 100%
+    );
+  background-size: 
+    100px 100px,
+    60px 60px,
+    60px 60px,
+    100% 100%,
+    100% 100%;
+  background-attachment: fixed;
+  position: relative;
+  animation: blueWaves 8s linear infinite;
+}
+
+/* Energy lines */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 45%,
+      rgba(77, 100, 141, 0.1) 48%,
+      rgba(77, 100, 141, 0.1) 52%,
+      transparent 55%,
+      transparent 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0%,
+      transparent 45%,
+      rgba(77, 100, 141, 0.1) 48%,
+      rgba(77, 100, 141, 0.1) 52%,
+      transparent 55%,
+      transparent 100%
+    );
+  background-size: 100px 100px;
+  animation: energyFlow 4s linear infinite;
+  opacity: 0.2;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Glow effect */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(
+      circle at center,
+      rgba(172, 194, 239, 0.1) 0%,
+      transparent 50%
+    );
+  background-size: 200% 200%;
+  animation: blueGlow 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Animations */
+@keyframes blueWaves {
+  0%, 100% {
+    background-position: 
+      0 0,
+      0 0,
+      0 0,
+      center,
+      0 0;
+  }
+  50% {
+    background-position: 
+      100px 100px,
+      30px 30px,
+      -30px -30px,
+      center,
+      0 0;
+  }
+}
+
+@keyframes blueGlow {
+  0%, 100% {
+    background-position: center;
+    opacity: 0.05;
+  }
+  50% {
+    background-position: 30% 70%;
+    opacity: 0.15;
+  }
+}
+
+@keyframes shiftBackground {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Apply styles to cards */
+.card {
+  @apply blue-card;
+}
+
+/* Apply text effect to headings */
+h1, h2, h3 {
+  @apply blue-text;
+}
+
+/* Apply border to buttons */
+.btn, button {
+  @apply blue-border;
+}
+
+/* Apply button effects to all buttons */
+button,
+.btn,
+.button,
+[type="button"],
+[type="submit"],
+[type="reset"] {
+  @apply blue-button blue-border relative overflow-hidden transition-all duration-300;
+  background: linear-gradient(
+    135deg,
+    rgba(61, 90, 128, 0.3),
+    rgba(31, 58, 95, 0.4)
+  );
+  border: 1px solid rgba(77, 100, 141, 0.4);
+  box-shadow: 0 0 15px rgba(15, 28, 46, 0.3);
+  color: var(--text-100);
+}
+
+/* Add hover and active states */
+button:hover,
+.btn:hover,
+.button:hover,
+[type="button"]:hover,
+[type="submit"]:hover,
+[type="reset"]:hover {
+  border-color: rgba(77, 100, 141, 0.6);
+  box-shadow: 
+    0 0 20px rgba(15, 28, 46, 0.4),
+    inset 0 0 15px rgba(172, 194, 239, 0.2);
+  transform: translateY(-1px);
+}
+
+button:active,
+.btn:active,
+.button:active,
+[type="button"]:active,
+[type="submit"]:active,
+[type="reset"]:active {
+  transform: scale(0.98);
+  box-shadow: 
+    0 0 30px rgba(15, 28, 46, 0.5),
+    inset 0 0 20px rgba(172, 194, 239, 0.3);
+}
+
+/* Add utilities */
+@layer utilities {
+  .create-sparkles {
+    position: relative;
+  }
+
+  .create-sparkles::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(172, 194, 239, 0.2) 0%,
+        transparent 100%
+      );
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .create-sparkles:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Scrollbar Styles */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(75, 85, 99, 0.5);
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(107, 114, 128, 0.7);
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hidden {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+} 
