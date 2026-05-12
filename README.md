@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # StudyBuddy - AI-Powered Learning Platform
 
 ## Features
@@ -47,3 +48,6 @@ npm run dev
 ## License
 
 MIT
+=======
+# Study-budy
+>>>>>>> 957c723145592377320e10ce470003f992594ff0
